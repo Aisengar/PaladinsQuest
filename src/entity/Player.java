@@ -20,16 +20,23 @@ public class Player extends Entity{
     GamePanel gp;
     KeyHandler keyH;
     
+    public final int screenX;
+    public final int screenY;
+    
     public Player(GamePanel gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
+        
+        screenX = gp.screenWidth / 2 - (gp.tileSize/2);
+        screenY = gp.screenHeight/2 - (gp.tileSize/2);
+        
         setDifaultValues();
         getPlayerImage();
     }
     
     public void setDifaultValues(){
-        x = 100;
-        y=100;
+        worldX = gp.tileSize * 23;
+        worldY= gp.tileSize * 21;
         speed = 4;
         direction = "down";
     }
@@ -69,28 +76,28 @@ public class Player extends Entity{
                
         if (keyH.upPressed == true) {
             direction = "up";
-            y -= speed;
+            worldY -= speed;
             moving = true;
         }
         else if (keyH.downPressed == true) {
             direction = "down";
-            y += speed;
+            worldY += speed;
             moving = true;
         }
         else if (keyH.leftPresed == true) {
             direction = "left";
-            x -= speed;
+            worldX -= speed;
             moving = true;
         }
         else if (keyH.rightPressed == true) {
             direction = "right";
-            x += speed;
+            worldX += speed;
             moving = true;
         }
         
         if (moving) {
             spriteCounter++;
-            if (spriteCounter > 12) { // cada 12 frames del loop cambia el sprite
+            if (spriteCounter > 14) { // cada 14 frames del loop cambia el sprite
                 spriteNum++;
                 if (spriteNum > 4) spriteNum = 1;
                 spriteCounter = 0;
@@ -131,6 +138,6 @@ public class Player extends Entity{
                 else if(spriteNum == 4)image = right4;
                 break;
         }
-        g2.drawImage(image, x, y, gp.tileSize, gp.tileSize, null);
+        g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
     }
 }
